@@ -1,0 +1,26 @@
+{
+  "name": "stremio-arabic-subtitles",
+  "version": "1.0.0",
+  "description": "Stremio addon for auto-translating subtitles to gender-aware Arabic",
+  "main": "index.js",
+  "scripts": {
+    "dev": "vercel dev",
+    "deploy": "vercel --prod"
+  },
+  "keywords": [
+    "stremio",
+    "subtitles",
+    "arabic",
+    "translation",
+    "addon"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "node-fetch": "^2.6.7",
+    "subsrt": "^1.0.3"
+  },
+  "engines": {
+    "node": ">=18.x"
+  }
+}

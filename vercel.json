@@ -1,0 +1,46 @@
+{
+  "version": 2,
+  "functions": {
+    "api/**/*.js": {
+      "memory": 1024,
+      "maxDuration": 60
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "/api/configure.js"
+    },
+    {
+      "source": "/configure",
+      "destination": "/api/configure.js"
+    },
+    {
+      "source": "/api/manifest/:config.json",
+      "destination": "/api/manifest/[config].js"
+    },
+    {
+      "source": "/api/subtitles/:config/:type/:id.json",
+      "destination": "/api/subtitles.js"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/api/(.*)",
+      "headers": [
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        },
+        {
+          "key": "Access-Control-Allow-Methods",
+          "value": "GET, POST, OPTIONS"
+        },
+        {
+          "key": "Access-Control-Allow-Headers",
+          "value": "Content-Type, Authorization"
+        }
+      ]
+    }
+  ]
+}
